@@ -1,0 +1,398 @@
+# Neev Construction ERP — Complete Setup Guide
+# (Step-by-step for non-developers)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## WHAT YOU ARE BUILDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Frontend (React)  ←→  Backend (Node/Express)  ←→  Database (MySQL)
+       :3000                   :5000                  Port 3306
+
+  - Frontend: Your ERP screen (browser)
+  - Backend:  API server (handles logic, auth, data)
+  - Database: MySQL — stores all data permanently
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 1 — INSTALL REQUIRED SOFTWARE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You need these installed on your computer:
+
+  A) Node.js (v18 or higher)
+     → Download from: https://nodejs.org  (choose "LTS" version)
+     → After install, open Terminal/CMD and type:  node --version
+     → Should show: v18.x.x or higher ✅
+
+  B) MySQL (v8.0)
+     → Download from: https://dev.mysql.com/downloads/mysql/
+     → During install, set a ROOT PASSWORD — remember it!
+     → You can also install MySQL Workbench (visual tool)
+
+  C) Git (optional but useful)
+     → https://git-scm.com/downloads
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 2 — CREATE THE MYSQL DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Option A — Using MySQL Workbench (easier):
+    1. Open MySQL Workbench
+    2. Connect to your local server
+    3. Click the "+" next to "Schemas" 
+    4. Name it:  neev_erp
+    5. Click Apply → Apply → Finish
+
+  Option B — Using terminal:
+    1. Open Terminal/CMD
+    2. Type:  mysql -u root -p
+    3. Enter your MySQL root password
+    4. Type:  CREATE DATABASE neev_erp;
+    5. Type:  EXIT;
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 3 — CONFIGURE THE BACKEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Open the file:  neev-erp/backend/.env
+  2. Change these lines to match YOUR MySQL setup:
+
+       DB_HOST=localhost
+       DB_NAME=neev_erp
+       DB_USER=root
+       DB_PASSWORD=YOUR_MYSQL_PASSWORD_HERE   ← change this!
+
+  3. Save the file.
+
+  ⚠️  IMPORTANT: Never share the .env file with anyone.
+      It contains your passwords.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 4 — INSTALL BACKEND DEPENDENCIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Open Terminal / Command Prompt
+  2. Navigate to backend folder:
+
+       cd path/to/neev-erp/backend
+
+     Example on Windows:  cd C:\Users\YourName\Desktop\neev-erp\backend
+     Example on Mac/Linux: cd ~/Desktop/neev-erp/backend
+
+  3. Install all packages:
+
+       npm install
+
+  4. Wait for it to finish (downloads ~50MB of packages into node_modules/)
+     You'll see:  added XXX packages ✅
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 5 — START THE BACKEND SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  In the same terminal (backend folder), run:
+
+    npm run dev
+
+  You should see:
+    ✅ Database connected successfully.
+    ✅ Database synced (tables ready).
+    🚀 Neev ERP Server running on http://localhost:5000
+
+  This means:
+    - Backend is running
+    - All 8 database tables were created automatically by Sequelize ORM
+    - API is ready at http://localhost:5000/api
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 6 — SEED SAMPLE DATA (First time only)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Open a NEW terminal, go to backend folder again:
+
+    cd path/to/neev-erp/backend
+    node src/config/seed.js
+
+  You should see:
+    Users seeded. Default password: neev123
+    Sites seeded.
+    Materials seeded.
+    Vendors seeded.
+    Inventory seeded.
+    Purchase Orders seeded.
+    Indent Requests seeded.
+    ✅ All seed data inserted successfully!
+
+  ⚠️  Run seed.js only ONCE. Running it again will delete all data and re-insert.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 7 — INSTALL AND START FRONTEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Open another NEW terminal:
+
+    cd path/to/neev-erp/frontend
+    npm install       ← wait for it to finish
+    npm start         ← starts the React app
+
+  Your browser will open automatically at:
+    http://localhost:3000
+
+  You'll see the Neev ERP Login page!
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## STEP 8 — LOGIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  All users have password:  neev123
+
+  Available logins:
+  ┌─────────────────────────────┬──────────────────────┬───────────────────┐
+  │ Email                       │ Name                 │ Role              │
+  ├─────────────────────────────┼──────────────────────┼───────────────────┤
+  │ rajesh@neev.co.in           │ Rajesh Kumar         │ Super Admin       │
+  │ ramesh@neev.co.in           │ Ramesh Patel         │ Site Manager      │
+  │ priya@neev.co.in            │ Priya Sharma         │ Purchase Manager  │
+  │ manoj@neev.co.in            │ Manoj Desai          │ Store Keeper      │
+  │ anita@neev.co.in            │ Anita Joshi          │ Viewer (inactive) │
+  └─────────────────────────────┴──────────────────────┴───────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## HOW JWT AUTH WORKS (Simple Explanation)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. You type email + password → sent to backend
+  2. Backend checks password (bcrypt hash comparison)
+  3. If correct, backend creates a JWT Token (like a digital pass)
+  4. Token is saved in your browser's localStorage
+  5. Every API call automatically sends this token in the header
+  6. Backend verifies the token on EVERY request
+  7. Token expires after 7 days — you'll be asked to login again
+
+  The token also carries your role+permissions.
+  If you don't have 'create' on 'sites' — the API blocks the request.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## PROJECT FILE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  neev-erp/
+  │
+  ├── backend/
+  │   ├── .env                          ← DB password, JWT secret (private!)
+  │   ├── package.json                  ← Backend dependencies list
+  │   └── src/
+  │       ├── server.js                 ← Main server (start here)
+  │       ├── config/
+  │       │   ├── database.js           ← Sequelize DB connection
+  │       │   └── seed.js               ← Sample data loader
+  │       ├── middleware/
+  │       │   └── auth.js               ← JWT verification + permission check
+  │       ├── models/                   ← ORM: maps JS objects ↔ DB tables
+  │       │   ├── index.js              ← Loads all models + sets relationships
+  │       │   ├── User.js               ← users table
+  │       │   ├── Site.js               ← sites table
+  │       │   ├── Material.js           ← materials table
+  │       │   ├── Vendor.js             ← vendors table
+  │       │   ├── PurchaseOrder.js      ← purchase_orders table
+  │       │   ├── Inventory.js          ← inventory table
+  │       │   └── IndentRequest.js      ← indent_requests table
+  │       ├── controllers/              ← Business logic for each module
+  │       │   ├── authController.js     ← login, register, getMe
+  │       │   ├── sitesController.js    ← CRUD for sites
+  │       │   ├── materialsController.js
+  │       │   ├── vendorsController.js
+  │       │   ├── procurementController.js
+  │       │   ├── inventoryController.js
+  │       │   └── usersController.js
+  │       └── routes/
+  │           └── index.js              ← All API routes + permission guards
+  │
+  └── frontend/
+      ├── .env                          ← Backend URL
+      ├── package.json                  ← Frontend dependencies
+      └── src/
+          ├── App.js                    ← Router (Login vs ERP)
+          ├── index.js                  ← React entry point
+          ├── context/
+          │   └── AuthContext.js        ← Global user session state
+          ├── services/
+          │   └── api.js                ← All API calls + JWT attachment
+          ├── components/
+          │   ├── ProtectedRoute.js     ← Blocks non-logged-in users
+          │   └── NeevERPViews.js       ← Your original ERP JSX (copy here)
+          └── pages/
+              ├── LoginPage.js          ← Login form
+              └── ERPApp.js             ← ERP shell with real API data
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## DATABASE TABLES (Auto-created by Sequelize ORM)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Table               Key Columns
+  ─────────────────── ──────────────────────────────────────────────────────
+  users               id, name, email, password(hashed), role, permissions
+  sites               id, name, location, budget, spent, progress, status
+  materials           id, name, category, unit, gst_rate, base_rate
+  vendors             id, name, contact, email, gst, bank details
+  purchase_orders     id, site_id, vendor_id, material_id, qty, rate, status
+  inventory           id, material_id, site_id, qty, min_qty, max_qty
+  indent_requests     id, site_id, material_id, qty, urgency, status
+  (auto)              created_at, updated_at on every table
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## API ENDPOINTS SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Auth
+    POST  /api/auth/login           ← Login (public)
+    GET   /api/auth/me              ← Get my profile
+    POST  /api/auth/register        ← Create user (Admin only)
+    POST  /api/auth/change-password ← Change my password
+
+  Sites / Materials / Vendors (all protected)
+    GET    /api/sites
+    POST   /api/sites
+    PUT    /api/sites/:id
+    DELETE /api/sites/:id
+    (same pattern for /materials and /vendors)
+
+  Procurement
+    GET    /api/procurement/po          ← All Purchase Orders
+    POST   /api/procurement/po          ← Create PO
+    PUT    /api/procurement/po/:id      ← Update PO
+    PATCH  /api/procurement/po/:id/email ← Mark email sent
+    DELETE /api/procurement/po/:id
+    GET/POST/PUT /api/procurement/indent ← Indent Requests
+
+  Inventory
+    GET  /api/inventory              ← All stock
+    GET  /api/inventory/low-stock    ← Low stock alerts
+    POST /api/inventory/grn          ← Receive stock
+    POST /api/inventory/issue        ← Issue stock
+    POST /api/inventory/transfer     ← Transfer between sites
+
+  Users
+    GET    /api/users
+    PUT    /api/users/:id
+    PATCH  /api/users/:id/permissions
+    PATCH  /api/users/:id/toggle-status
+    DELETE /api/users/:id
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## CONNECTING YOUR ORIGINAL ERP JSX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Your original neev-construction-erp.jsx uses hardcoded data.
+  To connect it to the real backend:
+
+  1. Copy your JSX file to:
+       frontend/src/components/NeevERPViews.js
+
+  2. In the JSX, REMOVE these lines (top of file):
+       const SITES_DATA = [...]
+       const MATERIALS_DATA = [...]
+       const VENDORS_DATA = [...]
+       etc.
+
+  3. Change the export line from:
+       export default function NeevERP() {
+     to accept props:
+       export default function NeevERP({ sites, materials, vendors, orders,
+                                         indents, inventory, users,
+                                         currentUser, onLogout, api }) {
+
+  4. Replace useState calls with the props:
+       const [sites, setSites] = useState(SITES_DATA)
+     becomes simply:
+       // sites comes from props now
+
+  5. Replace any notify+state changes with api.createSite(data) etc.
+     The ERPApp.js page handles the actual API calls and refreshes.
+
+  The ERPApp.js file already sets up all the API handlers and passes
+  them as props — you just wire them up to your form submissions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## COMMON ERRORS & FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Error: "Access denied for user 'root'@'localhost'"
+  Fix:   Check DB_PASSWORD in backend/.env
+
+  Error: "ECONNREFUSED 127.0.0.1:3306"
+  Fix:   MySQL is not running. Start it:
+         Windows: Open Services → start MySQL80
+         Mac: System Preferences → MySQL → Start
+
+  Error: "Cannot find module 'express'"
+  Fix:   Run  npm install  in the backend folder
+
+  Error: "401 No token provided"
+  Fix:   You're not logged in. Visit /login first.
+
+  Error: "403 Access denied"
+  Fix:   Your role doesn't have permission for that action.
+         Login as Super Admin (rajesh@neev.co.in) to test all features.
+
+  Error: Frontend shows "Failed to load data"
+  Fix:   Make sure backend is running (Step 5).
+         Check: http://localhost:5000/health in your browser.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## DAILY USE (How to start every day)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Terminal 1 (Backend):
+    cd neev-erp/backend
+    npm run dev
+
+  Terminal 2 (Frontend):
+    cd neev-erp/frontend
+    npm start
+
+  Browser: http://localhost:3000
+
+  To STOP: Press Ctrl+C in each terminal.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## DEPLOY TO PRODUCTION (future step)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  When you're ready to put this online:
+
+  Backend options:
+    - Railway.app (easiest, free tier)
+    - Render.com
+    - AWS EC2 / DigitalOcean
+
+  Frontend options:
+    - Vercel (easiest for React)
+    - Netlify
+
+  Database:
+    - PlanetScale (MySQL, free tier)
+    - Railway MySQL
+    - AWS RDS
+
+  Steps:
+    1. Push code to GitHub
+    2. Deploy backend to Railway/Render
+    3. Set environment variables on the platform
+    4. Deploy frontend to Vercel, set REACT_APP_API_URL to backend URL
+    5. Done!
